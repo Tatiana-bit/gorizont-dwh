@@ -1,0 +1,12 @@
+dbt_gorizont:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: postgres
+      user: dwh_user
+      password: dwh_password
+      port: 5432
+      dbname: gorizont_dwh
+      schema: public
+      threads: 2

@@ -1,0 +1,16 @@
+name: 'dbt_gorizont'
+version: '1.0.0'
+config-version: 2
+profile: 'dbt_gorizont'
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+
+models:
+  dbt_gorizont:
+    staging:
+      +schema: stg
+    core:
+      +schema: core
+    marts:
+      +schema: marts

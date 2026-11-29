@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: hub_transaction
+    columns:
+      - name: hk_transaction_id
+        tests:
+          - unique
+          - not_null
+
+  - name: hub_product
+    columns:
+      - name: hk_product_id
+        tests:
+          - unique
+          - not_null
+
+  - name: hub_store
+    columns:
+      - name: hk_store_id
+        tests:
+          - unique
+          - not_null
+
+  - name: hub_customer
+    columns:
+      - name: hk_client_id
+        tests:
+          - unique
+          - not_null
+
+  - name: sat_card
+    columns:
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['active', 'blocked', 'expired']
+
+  - name: fct_sales_daily
+    columns:
+      - name: date_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_calendar')
+              field: date_key
+      - name: store_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_store')
+              field: store_key
+      - name: product_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_product')
+              field: product_key
+      - name: sum_sales
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: "> 0"

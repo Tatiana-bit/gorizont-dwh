@@ -1,0 +1,10 @@
+[
+  {
+    "employee_id": 1,
+    "full_name": "Иванов Иван Иванович",
+    "position": "Кассир",
+    "store_id": "STORE-01",
+    "hire_date": "2025-01-15",
+    "termination_date": null
+  }
+]

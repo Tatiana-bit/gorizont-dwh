@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: stg_gorizont
+    schema: stg
+    tables:
+      - name: sales
+      - name: hr
+      - name: loyalty_clients
+      - name: loyalty_cards
+      - name: loyalty_transactions
